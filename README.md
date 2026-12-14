@@ -14,6 +14,12 @@ Try document QA directly in your browser, compare recorded rank experiments, exp
 
 See [demo hosting and checks](demo/README.md) for GitHub Pages setup and implementation details.
 
+### Cloudflare Workers
+
+Connect this repository in Workers & Pages to publish the same browser demo from `main`. Use Worker name `lora-lab`, root `/`, build command `npm run build`, and deploy command `npm run deploy`. The [Workers configuration](wrangler.jsonc) serves only `demo/`. Training, model checkpoints and FastAPI stay outside the public deployment. GitHub Pages remains available independently.
+
+To deploy a separate copy in your own account, use [Deploy to Cloudflare](https://deploy.workers.cloudflare.com/?url=https://github.com/divyamistry2224/Distributed-LLM-Fine-Tuning-Pipeline-with-Low-Rank-Adaptation). No database, GPU or API key is needed. For local checks use Node 24, `npm ci --ignore-scripts`, `npm run build` and `npm run check:cloudflare`.
+
 ## Pipeline
 
 - **Data engineering:** schema validation, duplicate and conflicting-answer quarantine, document/context grouping, seeded splits and SHA-256 provenance.
