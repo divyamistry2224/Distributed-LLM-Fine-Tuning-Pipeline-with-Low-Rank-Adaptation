@@ -6,7 +6,7 @@ An end-to-end LLM fine-tuning project built with PyTorch, Hugging Face PEFT and 
 
 ## Interactive demo
 
-[LoRA Lab — GitHub Pages demo](https://divyamistry2224.github.io/Distributed-LLM-Fine-Tuning-Pipeline-with-Low-Rank-Adaptation/)
+[LoRA Lab on Cloudflare](https://lora-lab.divyamistry2224-642.workers.dev/) · [GitHub Pages mirror](https://divyamistry2224.github.io/Distributed-LLM-Fine-Tuning-Pipeline-with-Low-Rank-Adaptation/)
 
 The demo is live on GitHub Pages. Updates to the `demo/` folder are published automatically by the deployment workflow.
 
@@ -16,7 +16,11 @@ See [demo hosting and checks](demo/README.md) for GitHub Pages setup and impleme
 
 ### Cloudflare Workers
 
-Connect this repository in Workers & Pages to publish the same browser demo from `main`. Use Worker name `lora-lab`, root `/`, build command `npm run build`, and deploy command `npm run deploy`. The [Workers configuration](wrangler.jsonc) serves only `demo/`. Training, model checkpoints and FastAPI stay outside the public deployment. GitHub Pages remains available independently.
+The live Worker builds from the `main` branch of [divyamistry2224/lora-lab](https://github.com/divyamistry2224/lora-lab). This repository publishes GitHub Pages independently. Apply demo changes to both repositories to keep the sites in sync.
+
+Training dependencies live in `requirements-training.txt` so Workers Builds skips automatic installation of Python packages for the static demo.
+
+To connect a new Worker, select this repository in Workers & Pages. Use Worker name `lora-lab`, root `/`, build command `npm run build`, and deploy command `npm run deploy`. The [Workers configuration](wrangler.jsonc) serves only `demo/`. Training, model checkpoints and FastAPI stay outside the public deployment. GitHub Pages remains available independently.
 
 To deploy a separate copy in your own account, use [Deploy to Cloudflare](https://deploy.workers.cloudflare.com/?url=https://github.com/divyamistry2224/Distributed-LLM-Fine-Tuning-Pipeline-with-Low-Rank-Adaptation). No database, GPU or API key is needed. For local checks use Node 24, `npm ci --ignore-scripts`, `npm run build` and `npm run check:cloudflare`.
 
